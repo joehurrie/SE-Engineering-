@@ -7,6 +7,9 @@ const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
   "https://www.specializedengineeringltd.co.ke";
 
+const GA_MEASUREMENT_ID =
+  process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "G-ZNLMTPQ686";
+
 const manrope = Manrope({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
@@ -173,6 +176,17 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${manrope.className} scroll-smooth`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
+        <Script
+          id="google-tag-gtag-js"
+          src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`}
+          strategy="beforeInteractive"
+        />
+        <Script id="google-tag-config" strategy="beforeInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', ${JSON.stringify(GA_MEASUREMENT_ID)});`}
+        </Script>
         <Script
           id="schema-website"
           type="application/ld+json"
